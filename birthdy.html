@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Shreya's Birthday Surprise</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff9a9e,#fecfef,#fbc2eb);
+color:#5a003f;
+overflow:hidden;
+}
+
+/* pages */
+
+.page{
+display:none;
+padding-top:120px;
+}
+
+/* headings */
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+color:#8b004f;
+}
+
+/* buttons */
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff2d75,#ff6fa3);
+color:white;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,0.25);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:24px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+/* fireworks */
+
+.firework{
+position:fixed;
+font-size:30px;
+animation:boom 1.5s ease-out forwards;
+}
+
+@keyframes boom{
+
+0%{
+transform:scale(0);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--x),var(--y)) scale(1.8);
+opacity:0;
+}
+
+}
+
+/* cake */
+
+.cake{
+font-size:100px;
+cursor:pointer;
+}
+
+/* message */
+
+.typing{
+font-size:24px;
+width:80%;
+margin:auto;
+line-height:1.7;
+white-space:pre-line;
+}
+
+/* heart explosion */
+
+.explosionHeart{
+position:fixed;
+font-size:30px;
+animation:explode 2s linear forwards;
+}
+
+@keyframes explode{
+
+0%{transform:scale(0)}
+
+100%{
+transform:translate(var(--x),var(--y)) scale(1.5);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page" style="display:block">
+
+<h1>🎁 A Surprise For Shreya 🎁</h1>
+
+<p>Click below to open your birthday surprise</p>
+
+<button onclick="nextPage(2)">Open Surprise</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+<h1>🎵 First Play the Music</h1>
+
+<audio id="music" src="song.mp3"></audio>
+
+<button onclick="playMusic()">Play Music</button>
+
+<br><br>
+
+<button id="nextBtn" onclick="nextPage(3)" style="display:none">
+Next Surprise
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+<h1>Something Cute For You 💖</h1>
+
+<p style="font-size:42px">🌸 💖 🎉 🎈 🥰 🎁</p>
+
+<button onclick="confetti(); nextPage(4)">
+Final Surprise
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page">
+
+<h1>Click the Cake to Cut It 🎂</h1>
+
+<div style="font-size:50px">🔪</div>
+
+<div class="cake" onclick="cutCake()">🎂</div>
+
+<p id="message" class="typing"></p>
+
+</div>
+
+<script>
+
+/* change page */
+
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.style.display="none")
+document.getElementById("page"+num).style.display="block"
+}
+
+/* play music */
+
+function playMusic(){
+
+let music=document.getElementById("music")
+
+music.play()
+
+music.loop=true   // keeps playing until page closed
+
+document.getElementById("nextBtn").style.display="inline-block"
+
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💖"
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},500)
+
+/* confetti */
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div")
+c.className="confetti"
+
+c.style.left=Math.random()*100+"vw"
+c.style.backgroundColor="hsl("+Math.random()*360+"deg,100%,50%)"
+
+document.body.appendChild(c)
+
+setTimeout(()=>c.remove(),5000)
+
+}
+
+}
+
+/* fireworks */
+
+function fireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<20;i++){
+
+let f=document.createElement("div")
+
+f.className="firework"
+
+f.innerHTML="✨"
+
+f.style.left="50vw"
+f.style.top="40vh"
+
+f.style.setProperty("--x",(Math.random()*600-300)+"px")
+f.style.setProperty("--y",(Math.random()*400-200)+"px")
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),1500)
+
+}
+
+},1500)
+
+}
+
+/* cake cutting */
+
+function cutCake(){
+
+document.querySelector(".cake").innerHTML="🍰"
+
+heartExplosion()
+
+fireworks()
+
+type()
+
+}
+
+/* heart explosion */
+
+function heartExplosion(){
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div")
+
+heart.className="explosionHeart"
+
+heart.innerHTML="💖"
+
+heart.style.left="50vw"
+heart.style.top="50vh"
+
+heart.style.setProperty("--x",(Math.random()*600-300)+"px")
+heart.style.setProperty("--y",(Math.random()*600-300)+"px")
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),2000)
+
+}
+
+}
+
+/* typing message */
+
+let text=`Happy Birthday Shreya!
+
+I hope this little surprise made you smile 😊
+
+Agar campus m hote to we could have planned something, pr koi ni😉 or ha now toh you have also grown OLDER😂 bacche.m photo bhi add krta but I realized k mere paas aap ki ek bhi photo nhi h. Sab kuch yhi nhi likhdunga bcs "I always prefer face to face chats over text". So yeah
+
+Enjoy your special day! You are an amazing person and I wish your life is filled with happiness, laughter and beautiful moments.
+
+– Yuvang ❤️
+`
+
+let i=0
+
+function type(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i)
+
+i++
+
+setTimeout(type,40)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
